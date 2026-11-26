@@ -207,9 +207,9 @@ function growthMultiplier(change_7d: number | null, model: ModelConstants): numb
  * Fast rise in year 1 (survival is the main proof), then flattening.
  * Unknown age gets the median watchlist age.
  */
-function maturityMultiplier(ageDays: number | null, asOf: string, protocols: SnapshotProtocol[], model: ModelConstants): number {
-  if (ageDays !== null) {
-    const t = Math.min(ageDays, model.maturity_scale * 3) / model.maturity_scale;
+function maturityMultiplier(age: number | null, asOf: string, protocols: SnapshotProtocol[], model: ModelConstants): number {
+  if (age !== null) {
+    const t = Math.min(age, model.maturity_scale * 3) / model.maturity_scale;
     // curvature: (1 - exp(-t)) / (1 - exp(-3)) * asymptote, floored
     const curved = (1 - Math.exp(-t)) / (1 - Math.exp(-3));
     return model.maturity_floor + (model.maturity_asymptote - model.maturity_floor) * curved;

@@ -315,11 +315,11 @@
         el('span', { style: 'font-size: 11px; color: var(--muted); font-family: var(--font-num);' }, 'v2 — sigmoid growth + category weight + curved maturity')
       ),
       el('p', { class: 'explanation', html: 'Every row is scored by <strong>one function</strong> of the snapshot figures. No protocol name is special-cased, and no row is hand-picked. The model has three moving parts: a <strong>category weight</strong> derived from which categories the watchlist keeps at the $50M floor, a <strong>sigmoid growth curve</strong> that treats ±60% swings as noise and pays intermediate growth best, and a <strong>curved maturity</strong> that rewards survival in year one most, then flattens.' }),
-      el('div', { class: 'formula', text: 'implied = round( tvl × ' + m.base_multiple + ' × cat_weight × (1 + ' + m.growth_gain + ' × sigmoid(clamp(7d, −60, 120), ' + m.growth_inflection + ')) × (' + m.maturity_floor + ' + (' + m.maturity_asymptote + ' − ' + m.maturity_floor + ') × (1 − e^(−min(age,' + (model.maturity_scale * 3) + ')/' + model.maturity_scale + ')) ÷ (1 − e^(−3)) ) )' }),
+      el('div', { class: 'formula', text: 'implied = round( tvl × ' + m.base_multiple + ' × cat_weight × (1 + ' + m.growth_gain + ' × sigmoid(clamp(7d, −60, 120), ' + m.growth_inflection + ')) × (' + m.maturity_floor + ' + (' + m.maturity_asymptote + ' − ' + m.maturity_floor + ') × (1 − e^(−min(age,' + (m.maturity_scale * 3) + ')/' + m.maturity_scale + ')) ÷ (1 − e^(−3)) ) )' }),
       el('div', { class: 'legend', style: 'margin-top: 8px;' },
         el('span', { text: 'Category weight: 1.00× to ' + (1 + m.category_bonus_cap).toFixed(2) + '×, from watchlist composition' }),
         el('span', { text: 'Growth: 1.00× at 0%, peaks near ' + m.growth_inflection + '% 7d, decays at extremes' }),
-        el('span', { text: 'Maturity: ' + m.maturity_floor.toFixed(2) + '× → ' + m.maturity_asymptote.toFixed(2) + '× over ' + (model.maturity_scale * 3) + ' days' })
+        el('span', { text: 'Maturity: ' + m.maturity_floor.toFixed(2) + '× → ' + m.maturity_asymptote.toFixed(2) + '× over ' + (m.maturity_scale * 3) + ' days' })
       )
     );
   }
